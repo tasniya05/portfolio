@@ -13,13 +13,6 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build
 ```
 
-## Edit content
-
-- Portfolio text (intro, work, projects, skills, marks, links): `src/data/content.ts`
-- Off the clock page (plants, sections, photos and credits): `src/data/me.ts`
-- Photos and plant pictures: `public/tas/photos/` and `public/tas/plants/`
-- Colours: CSS variables at the top of `src/index.css`
-
 ## Structure
 
 ```
