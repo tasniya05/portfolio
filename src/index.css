@@ -1,5 +1,6 @@
 /* One strong green on warm paper. No gradients, no shadows. */
 :root {
+  --page: 980px;
   --paper: #f3f1ea;
   --ink: #151b17;
   --green: #0f4d34;
@@ -45,17 +46,17 @@ a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 
 a:hover { color: var(--ink); }
 ::selection { background: var(--green); color: var(--paper); }
 
-.page { width: min(1180px, 100% - 3rem); margin: 0 auto; }
+.page { width: min(var(--page), 100% - 3rem); margin: 0 auto; }
 
 /* Header and intro sit on a full-width green band */
 .band { background: var(--band); color: var(--band-ink); }
 .band a { color: var(--band-ink); }
-.band__inner { width: min(1180px, 100% - 3rem); margin: 0 auto; }
-.topbar { position: sticky; top: 0; z-index: 50; background: var(--band); color: var(--band-ink); }
+.band__inner { width: min(var(--page), 100% - 3rem); margin: 0 auto; }
+.topbar { position: sticky; top: 0; z-index: 400; background: var(--band); color: var(--band-ink); }
 .topbar a { color: var(--band-ink); }
 .top {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  width: min(1180px, 100% - 3rem); margin: 0 auto;
+  width: min(var(--page), 100% - 3rem); margin: 0 auto;
   padding: 1.25rem 0; border-bottom: 1px solid var(--band-soft);
 }
 .top__right { display: flex; align-items: center; gap: 1.75rem; }
@@ -71,7 +72,7 @@ a:hover { color: var(--ink); }
 .top__nav a:hover { text-decoration: underline; }
 /* Dark/light switch: a small button fixed to the bottom-right corner */
 .theme {
-  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 400;
   display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-size: 0.85rem;
   background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
   padding: 0.55rem; border-radius: 999px; cursor: pointer;
@@ -98,7 +99,7 @@ a:hover { color: var(--ink); }
   position: absolute; top: 0; bottom: 0; font-size: 0.75rem; color: var(--grey);
   border-left: 1px dashed var(--rule); padding-left: 0.3rem;
 }
-.tl__axis span:last-child { padding-left: 0; border-left-style: solid; color: transparent; }
+.tl__axis span:last-child { padding-left: 0; border-left-style: solid; color: transparent; width: 0; overflow: hidden; }
 .tl__lanes { list-style: none; margin: 0; padding: 0.4rem 0 0.6rem; position: relative; }
 .tl__lane {
   display: grid; grid-template-columns: var(--label) 1fr; align-items: center; width: 100%; height: 2.3rem;
@@ -124,7 +125,7 @@ a:hover { color: var(--ink); }
 .map { margin: 0; }
 .map__cap { font-size: 0.9rem; color: var(--grey); margin-bottom: 1rem; }
 .map__scroll { overflow-x: auto; }
-.map__svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.map__svg { display: block; width: 100%; height: auto; }
 .map__edge { fill: none; stroke: var(--edge); stroke-width: 1; transition: stroke 0.15s, opacity 0.15s; }
 .map__edge--on { stroke: var(--green); stroke-width: 1.8; }
 .map__edge--off { opacity: 0.1; }
@@ -142,7 +143,7 @@ a:hover { color: var(--ink); }
 .row { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
 .row:first-of-type { margin-top: 1rem; }
 .row__label { font-size: 1.05rem; font-weight: 700; color: var(--green); position: sticky; top: 6rem; align-self: start; }
-.row__body { display: flex; flex-direction: column; gap: 2.25rem; max-width: 720px; }
+.row__body { display: flex; flex-direction: column; gap: 2.25rem; max-width: 720px; min-width: 0; }
 
 .entry { display: grid; grid-template-columns: 90px 1fr; gap: 1.25rem; }
 .entry__when { color: var(--grey); font-size: 0.95rem; padding-top: 0.1rem; }
@@ -264,3 +265,7 @@ a:hover { color: var(--ink); }
 .entry__links { display: flex; gap: 1.25rem; margin-top: 0.45rem; font-size: 0.9rem; }
 .entry__links a { display: inline-flex; align-items: center; gap: 0.35rem; }
 .entry__links .link-icon { width: 15px; height: 15px; }
+.map__svg--narrow .map__label { font-size: 15px; }
+.map__svg--narrow .map__label--source { font-size: 15px; }
+.map__svg--narrow .map__group { font-size: 11px; letter-spacing: 0.03em; }
+@media (max-width: 360px) { .top__nav { gap: 0.6rem; font-size: 0.85rem; } .top__right { gap: 0.6rem; } }

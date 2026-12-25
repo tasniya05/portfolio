@@ -1,13 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { skillGroups, sources, usedIn } from '../data/skillmap';
 
-// Layout constants, in SVG units.
-const W = 680;
+// Layout constants, in SVG units. Phones get a tighter layout so the labels stay readable.
+const WIDE = { W: 680, LEFT_X: 230, RIGHT_X: 450 };
+const NARROW = { W: 400, LEFT_X: 166, RIGHT_X: 234 };
 const ROW = 26;
 const GROUP_GAP = 22;
-const LEFT_X = 230;  // dots for projects
-const RIGHT_X = 450; // dots for skills
 const TOP = 30;
+const PHONE = '(max-width: 600px)';
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const update = () => setNarrow(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return narrow;
+}
 
 type Sel = { side: 'source' | 'skill'; id: string } | null;
 
@@ -15,6 +26,8 @@ export function SkillMap() {
   const [sel, setSel] = useState<Sel>(null);
   const [pinned, setPinned] = useState<Sel>({ side: 'source', id: 'zing' });
   const active = sel ?? pinned;
+  const narrow = useNarrow();
+  const { W, LEFT_X, RIGHT_X } = narrow ? NARROW : WIDE;
 
   // Position skills in groups down the right-hand side.
   const skillY = new Map<string, number>();
@@ -54,7 +67,7 @@ export function SkillMap() {
         Tap a project to see the skills it used, or a skill to see where I used it.
       </figcaption>
       <div className="map__scroll">
-        <svg viewBox={`0 0 ${W} ${H}`} className="map__svg" aria-label="Which skills I used in each project">
+        <svg viewBox={`0 0 ${W} ${H}`} className={narrow ? 'map__svg map__svg--narrow' : 'map__svg'} aria-label="Which skills I used in each project">
           {edges.map(({ src, sk }) => {
             const y1 = sourceY.get(src)!;
             const y2 = skillY.get(sk)!;
