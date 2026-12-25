@@ -34,30 +34,3 @@ src/
 public/                favicon, plant pictures, photos
 .github/workflows/     GitHub Pages deploy
 ```
-
-## Deploy to GitHub Pages
-
-The site is fully static, so GitHub Pages can host it. A normal repo is served at
-`https://<username>.github.io/<repo-name>/`; the build reads the base path from `BASE_PATH`, so links,
-images and the `/tas/` page work under that address. (A repo named `<username>.github.io` is served from the root.)
-
-### Option 1: automatic (GitHub Action)
-
-`.github/workflows/deploy.yml` builds and publishes the site every time you push to `main`.
-
-1. Push this folder to a GitHub repo (branch `main`).
-2. In the repo: **Settings > Pages > Build and deployment > Source**, choose **GitHub Actions**.
-3. Push (or open the **Actions** tab and run "Deploy to GitHub Pages"). The address appears in the workflow run and in Settings > Pages.
-
-### Option 2: by hand (no Action)
-
-Build with your repo name as the base path, then push the `dist` folder to a `gh-pages` branch:
-
-```bash
-BASE_PATH=/<repo-name>/ npm run build
-npx gh-pages -d dist
-```
-
-Then in **Settings > Pages**, set Source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
-Repeat both commands after every change. If you use this option, delete `.github/workflows/deploy.yml`
-or leave Pages set to the branch, so the two don't compete.
